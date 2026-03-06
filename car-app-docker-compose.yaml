@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  car-mongodb:
+    container_name: Car-Mongodb
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+    networks:
+      - car-app-network  
+
+  car-api:
+    container_name: Car-Api
+    image: car-api:v1
+    ports:
+      - "6767:6767"
+    networks:
+      - car-app-network  
+    environment:  
+      MONGOHOST: car-mongodb
+      MONGOPORT: 27017
+  car-ui-app:
+    container_name: react-ui
+    image: car-react-ui:v1
+#    volumes:
+#      - frontend:/usr/share/nginx/html
+ #     - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+    ports: 
+      - "8088:80"   
+
+volumes:
+   mongodb-data:
+   frontend:  
+     
+
+networks:
+  car-app-network:
+    driver: bridge

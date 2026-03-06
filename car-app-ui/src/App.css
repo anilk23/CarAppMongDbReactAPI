@@ -1,0 +1,56 @@
+#header{
+  height: 100px;
+  margin: 10px;
+  padding: 5px;
+}
+
+#left{
+  height: 500px;
+  width: 18%;
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  float: left;
+}
+#main{
+  height: 500px;
+  width: 78%;
+  padding: 5px;
+  float: left;
+}
+
+#left .divNav{
+  padding: 10px;
+}
+
+#divNewCarContainer{
+  margin: 20px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+#divNewCarContainer .newCar{
+  width: 25%;
+}
+#dispsearch{
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+#dispsearch div{
+  width: 55%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;                                        
+}
+
+#carListContainer{
+  margin: 10px;
+  display: flex;                                                  
+  justify-content: center;
+}
+#carListContainer .listCars{
+  width: 100%;
+}
